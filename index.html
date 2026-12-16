@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>FormFit - Exam, Govt &amp; Visa Photo, Signature &amp; PDF Size Fixer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #090b10;
+  --surface: #12151f;
+  --surface-2: #191e2b;
+  --border: #262e42;
+  --text: #f3f6fc;
+  --muted: #94a3b8;
+  --green: #10b981;
+  --blue: #38bdf8;
+  --amber: #f59e0b;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 15% 0%, #0e2420 0%, var(--bg) 45%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 24px;
+  background: rgba(9, 11, 16, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #041d14;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.logo-text {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+}
+
+.logo-text span {
+  color: var(--green);
+}
+
+.trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+.trust-pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero {
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 660px;
+  margin: 0 auto;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.tab-btn {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--green);
+  color: #031c13;
+}
+
+/* Grid & Cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.card-head h2 {
+  margin: 0;
+}
+
+.card-sub {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: -6px 0 14px;
+  line-height: 1.45;
+}
+
+/* Inputs */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.field label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--green);
+}
+
+.row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dropzone {
+  border: 2px dashed #323d56;
+  border-radius: 12px;
+  padding: 22px 14px;
+  text-align: center;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.015);
+  margin-bottom: 14px;
+}
+
+.dropzone.compact {
+  padding: 16px 10px;
+  margin-bottom: 0;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: var(--green);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.dz-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 3px;
+}
+
+.dz-sub {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.controls-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pill-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill-btn.active {
+  border-color: var(--green);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slider-row label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.slider-row span {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text);
+}
+
+.slider-row input[type='range'] {
+  width: 100%;
+  accent-color: var(--green);
+}
+
+.stamp-box {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+}
+
+/* Preview Card */
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.checker-box {
+  width: 100%;
+  min-height: 250px;
+  background-color: #0d1017;
+  background-image: linear-gradient(45deg, #161b26 25%, transparent 25%),
+    linear-gradient(-45deg, #161b26 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #161b26 75%),
+    linear-gradient(-45deg, transparent 75%, #161b26 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checker-box canvas {
+  max-width: 100%;
+  max-height: 320px;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  background: #fff;
+}
+
+.sig-box {
+  min-height: 180px;
+}
+
+.stats-pill {
+  width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+}
+
+.stats-pill.ok {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+}
+
+.stats-pill.warn {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.1);
+  color: #fcd34d;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn:disabled,
+.disabled-link {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.btn-sm {
+  padding: 7px 11px;
+  font-size: 0.78rem;
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--green);
+  color: #031c13;
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--green);
+  border: 1px dashed rgba(16, 185, 129, 0.45);
+}
+
+.btn-success {
+  width: 100%;
+  background: var(--blue);
+  color: #031724;
+  margin-top: 10px;
+}
+
+.footer {
+  text-align: center;
+  padding: 18px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 820px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+
+  .trust-pill {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+  }
+
+  .container {
+    padding: 16px 12px 44px;
+  }
+
+  .card {
+    padding: 16px 14px;
+  }
+
+  .row-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .tab-btn {
+    font-size: 0.8rem;
+    padding: 8px 6px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-mark" aria-hidden="true">F</span>
+      <span class="logo-text">FORM<span>FIT</span></span>
+    </div>
+    <div class="trust-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <polyline points="9 12 11 14 15 10"></polyline>
+      </svg>
+      <span>100% On-Device | Never Uploaded</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Fix Exam, Govt &amp; Visa Files to <span class="gradient-text">Exact KB &amp; Pixels.</span></h1>
+      <p>
+        Built for SSC, UPSC, IBPS, NEET, Passport Seva, and US/Schengen Visa portals. No ads, no watermarks, and your IDs never leave your device.
+      </p>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Document tools">
+      <button class="tab-btn active" data-tab="photo" type="button" role="tab" aria-selected="true">Photo Resizer</button>
+      <button class="tab-btn" data-tab="signature" type="button" role="tab" aria-selected="false">Signature Cleaner</button>
+      <button class="tab-btn" data-tab="pdf" type="button" role="tab" aria-selected="false">PDF &amp; ID Card</button>
+    </nav>
+
+    <!-- TAB 1: PHOTO RESIZER -->
+    <section id="tab-photo" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>1. Select Portal Preset &amp; Photo</h2>
+            <button id="demoPhotoBtn" class="btn btn-ghost btn-sm" type="button">Try Sample</button>
+          </div>
+
+          <div class="field">
+            <label for="photoPreset">Portal / Exam Preset</label>
+            <select id="photoPreset"></select>
+          </div>
+
+          <div class="row-4">
+            <div class="field">
+              <label for="photoW">Width (px)</label>
+              <input id="photoW" type="number" min="40" max="2500" value="200" />
+            </div>
+            <div class="field">
+              <label for="photoH">Height (px)</label>
+              <input id="photoH" type="number" min="40" max="2500" value="230" />
+            </div>
+            <div class="field">
+              <label for="photoMinKb">Min KB</label>
+              <input id="photoMinKb" type="number" min="1" max="2000" value="20" />
+            </div>
+            <div class="field">
+              <label for="photoMaxKb">Max KB</label>
+              <input id="photoMaxKb" type="number" min="5" max="5000" value="50" />
+            </div>
+          </div>
+
+          <div id="photoDrop" class="dropzone">
+            <input id="photoInput" type="file" accept="image/*" hidden />
+            <div class="dz-title" id="photoFileLabel">Tap to upload Photo (JPG / PNG / WEBP)</div>
+            <div class="dz-sub">Processed locally inside your browser</div>
+          </div>
+
+          <div class="controls-group">
+            <div class="row-between">
+              <div class="pill-group">
+                <button class="pill-btn active" data-fit="cover" type="button">Smart Crop (Fill)</button>
+                <button class="pill-btn" data-fit="contain" type="button">Fit Full (White Pad)</button>
+              </div>
+              <button id="photoRotateBtn" class="btn btn-secondary btn-sm" type="button">Rotate 90 deg</button>
+            </div>
+
+            <div class="slider-row">
+              <label>Zoom <span id="photoZoomVal">1.00x</span></label>
+              <input id="photoZoom" type="range" min="1" max="2.5" step="0.05" value="1" />
+            </div>
+            <div class="slider-row">
+              <label>Move Left / Right <span id="photoPanXVal">0</span></label>
+              <input id="photoPanX" type="range" min="-100" max="100" step="2" value="0" />
+            </div>
+            <div class="slider-row">
+              <label>Move Up / Down <span id="photoPanYVal">0</span></label>
+              <input id="photoPanY" type="range" min="-100" max="100" step="2" value="0" />
+            </div>
+          </div>
+
+          <div class="stamp-box">
+            <label class="check-row">
+              <input id="photoStampToggle" type="checkbox" />
+              <span>Add Name &amp; Date of Photo (DOP) Strip</span>
+            </label>
+            <div id="stampFields" class="row-2 hidden">
+              <div class="field">
+                <label for="stampName">Full Name</label>
+                <input id="stampName" type="text" placeholder="RAHUL SHARMA" />
+              </div>
+              <div class="field">
+                <label for="stampDate">Date (DD-MM-YYYY)</label>
+                <input id="stampDate" type="text" placeholder="16-12-2026" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card preview-card">
+          <h2>2. Exact Output Preview</h2>
+          <div class="checker-box">
+            <canvas id="photoPreviewCanvas" width="200" height="230"></canvas>
+          </div>
+          <div id="photoStats" class="stats-pill">Upload a photo to preview exact KB</div>
+          <a id="photoDownload" class="btn btn-primary disabled-link" download="portal_photo.jpg">Download Ready JPG</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SIGNATURE CLEANER -->
+    <section id="tab-signature" class="panel hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>1. Signature Settings &amp; Cleanup</h2>
+            <button id="demoSigBtn" class="btn btn-ghost btn-sm" type="button">Try Sample</button>
+          </div>
+
+          <div class="field">
+            <label for="sigPreset">Signature Preset</label>
+            <select id="sigPreset"></select>
+          </div>
+
+          <div class="row-4">
+            <div class="field">
+              <label for="sigW">Width (px)</label>
+              <input id="sigW" type="number" min="40" max="1500" value="140" />
+            </div>
+            <div class="field">
+              <label for="sigH">Height (px)</label>
+              <input id="sigH" type="number" min="20" max="1000" value="60" />
+            </div>
+            <div class="field">
+              <label for="sigMinKb">Min KB</label>
+              <input id="sigMinKb" type="number" min="1" max="500" value="10" />
+            </div>
+            <div class="field">
+              <label for="sigMaxKb">Max KB</label>
+              <input id="sigMaxKb" type="number" min="3" max="1000" value="20" />
+            </div>
+          </div>
+
+          <div id="sigDrop" class="dropzone">
+            <input id="sigInput" type="file" accept="image/*" hidden />
+            <div class="dz-title" id="sigFileLabel">Tap to upload Signature photo on white paper</div>
+            <div class="dz-sub">Removes gray paper shadows without fading pen strokes</div>
+          </div>
+
+          <div class="controls-group">
+            <div class="row-between">
+              <label class="check-row">
+                <input id="sigAutoTrim" type="checkbox" checked />
+                <span>Auto-trim empty margins</span>
+              </label>
+              <button id="sigRotateBtn" class="btn btn-secondary btn-sm" type="button">Rotate 90 deg</button>
+            </div>
+
+            <div class="slider-row">
+              <label>Paper Cleanup (White Background) <span id="sigCleanVal">55</span></label>
+              <input id="sigClean" type="range" min="0" max="95" step="1" value="55" />
+            </div>
+            <div class="slider-row">
+              <label>Ink Darkness <span id="sigInkVal">50</span></label>
+              <input id="sigInk" type="range" min="0" max="100" step="1" value="50" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card preview-card">
+          <h2>2. Clean Signature Preview</h2>
+          <div class="checker-box sig-box">
+            <canvas id="sigPreviewCanvas" width="140" height="60"></canvas>
+          </div>
+          <div id="sigStats" class="stats-pill">Upload a signature to clean and resize</div>
+          <a id="sigDownload" class="btn btn-primary disabled-link" download="portal_signature.jpg">Download Clean Signature JPG</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PDF & ID CARD -->
+    <section id="tab-pdf" class="panel hidden">
+      <div class="grid-2">
+        <!-- PDF Compressor -->
+        <div class="card">
+          <h2>Compress PDF Under Exact KB</h2>
+          <p class="card-sub">Shrink scanned certificates, mark sheets, or passport PDFs under strict portal limits (100KB / 200KB / 300KB).</p>
+
+          <div class="field">
+            <label for="pdfTargetKb">Target Max Size (KB)</label>
+            <input id="pdfTargetKb" type="number" min="25" max="5000" value="200" />
+          </div>
+          <div class="pill-group" style="margin-bottom: 14px;">
+            <button class="pill-btn pdf-quick" data-kb="100" type="button">100 KB</button>
+            <button class="pill-btn pdf-quick active" data-kb="200" type="button">200 KB</button>
+            <button class="pill-btn pdf-quick" data-kb="300" type="button">300 KB</button>
+            <button class="pill-btn pdf-quick" data-kb="500" type="button">500 KB</button>
+          </div>
+
+          <div id="pdfDrop" class="dropzone">
+            <input id="pdfInput" type="file" accept="application/pdf" hidden />
+            <div class="dz-title" id="pdfFileLabel">Tap to select a PDF file</div>
+            <div class="dz-sub">Processed locally in browser (loads PDF engine on first use)</div>
+          </div>
+
+          <button id="compressPdfBtn" class="btn btn-primary" type="button" style="width:100%; margin-top:14px;" disabled>Compress PDF Now</button>
+          <div id="pdfStatus" class="stats-pill" style="margin-top:12px;">Select a PDF to compress</div>
+          <a id="pdfDownload" class="btn btn-success hidden" download="compressed_portal.pdf">Save Compressed PDF</a>
+        </div>
+
+        <!-- Front + Back ID Card Combiner -->
+        <div class="card">
+          <h2>Front + Back ID Card to 1-Page A4 PDF</h2>
+          <p class="card-sub">Combine Aadhaar, PAN, Voter ID, or Driving License front and back onto one clean A4 PDF under your KB limit.</p>
+
+          <div class="row-2">
+            <div id="idFrontDrop" class="dropzone compact">
+              <input id="idFrontInput" type="file" accept="image/*" hidden />
+              <div class="dz-title" id="idFrontLabel">1. Front Side</div>
+              <div class="dz-sub">Tap to choose image</div>
+            </div>
+            <div id="idBackDrop" class="dropzone compact">
+              <input id="idBackInput" type="file" accept="image/*" hidden />
+              <div class="dz-title" id="idBackLabel">2. Back Side</div>
+              <div class="dz-sub">Tap to choose image</div>
+            </div>
+          </div>
+
+          <div class="row-2" style="margin-top:12px; align-items:end;">
+            <div class="field">
+              <label for="idPdfMaxKb">Max PDF Size (KB)</label>
+              <input id="idPdfMaxKb" type="number" min="30" max="2000" value="200" />
+            </div>
+            <label class="check-row" style="padding-bottom:10px;">
+              <input id="idGrayscale" type="checkbox" />
+              <span>B&amp;W Scan Look (Smaller KB)</span>
+            </label>
+          </div>
+
+          <button id="buildIdPdfBtn" class="btn btn-primary" type="button" style="width:100%; margin-top:10px;" disabled>Create 1-Page A4 PDF</button>
+          <div id="idPdfStatus" class="stats-pill" style="margin-top:12px;">Upload Front or both sides</div>
+          <a id="idPdfDownload" class="btn btn-success hidden" download="id_card_a4.pdf">Save ID Card PDF</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>FormFit | 100% Client-Side Portal Document Studio | Zero Ads | Zero Server Uploads</span>
+  </footer>
+
+  <script type="module">
+/**
+ * FormFit Exact-KB Compression Engine
+ * Uses binary search over JPEG quality + spec-compliant JPEG COM segment padding
+ * so outputs land strictly inside [minKB, maxKB] with maximum possible clarity.
+ */
+
+function canvasToBlob(canvas, type = 'image/jpeg', quality = 0.92) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error('Failed to encode canvas image.'));
+      },
+      type,
+      quality
+    );
+  });
+}
+
+/**
+ * Inserts valid JPEG COM (0xFF 0xFE) comment marker(s) right after SOI (0xFF 0xD8)
+ * to bring an under-sized JPEG cleanly up to targetBytes without altering pixels.
+ */
+async function padJpegToSize(blob, targetBytes) {
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) {
+    return blob;
+  }
+  const needed = targetBytes - buf.length;
+  if (needed <= 4) return blob;
+
+  // Each COM segment can carry up to 65500 payload bytes (+ 4 header bytes)
+  const segments = [];
+  let remaining = needed;
+  while (remaining > 0) {
+    const segTotal = Math.min(remaining, 65500);
+    if (segTotal < 4) break;
+    const lengthField = segTotal - 2; // includes the 2 length bytes themselves
+    const seg = new Uint8Array(segTotal);
+    seg[0] = 0xff;
+    seg[1] = 0xfe;
+    seg[2] = (lengthField >> 8) & 0xff;
+    seg[3] = lengthField & 0xff;
+    seg.fill(0x20, 4); // neutral ASCII space padding
+    segments.push(seg);
+    remaining -= segTotal;
+  }
+
+  const totalExtra = segments.reduce((s, a) => s + a.length, 0);
+  const out = new Uint8Array(buf.length + totalExtra);
+  out.set(buf.subarray(0, 2), 0); // FF D8
+  let offset = 2;
+  for (const seg of segments) {
+    out.set(seg, offset);
+    offset += seg.length;
+  }
+  out.set(buf.subarray(2), offset);
+  return new Blob([out], { type: 'image/jpeg' });
+}
+
+/**
+ * Compresses a canvas to JPEG strictly within [minKB, maxKB] using binary search.
+ */
+async function compressCanvasToExactKb(canvas, minKB, maxKB) {
+  const minBytes = Math.max(1024, Math.round(minKB * 1024));
+  const maxBytes = Math.max(minBytes + 1024, Math.round(maxKB * 1024));
+
+  // Try high quality first
+  let bestBlob = await canvasToBlob(canvas, 'image/jpeg', 0.96);
+  let bestQuality = 0.96;
+
+  if (bestBlob.size > maxBytes) {
+    let low = 0.05;
+    let high = 0.96;
+    let underMaxBlob = null;
+    let underMaxQ = 0.05;
+
+    for (let i = 0; i < 11; i++) {
+      const mid = (low + high) * 0.5;
+      const b = await canvasToBlob(canvas, 'image/jpeg', mid);
+      if (b.size <= maxBytes) {
+        underMaxBlob = b;
+        underMaxQ = mid;
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+
+    if (underMaxBlob) {
+      bestBlob = underMaxBlob;
+      bestQuality = underMaxQ;
+    } else {
+      bestBlob = await canvasToBlob(canvas, 'image/jpeg', 0.05);
+      bestQuality = 0.05;
+    }
+  }
+
+  // If image is smaller than portal's required Min KB, pad safely into sweet spot
+  let padded = false;
+  if (bestBlob.size < minBytes) {
+    const sweetSpot = Math.min(maxBytes - 512, Math.max(minBytes + 1024, Math.round((minBytes + maxBytes) * 0.35)));
+    bestBlob = await padJpegToSize(bestBlob, sweetSpot);
+    padded = true;
+  }
+
+  return {
+    blob: bestBlob,
+    bytes: bestBlob.size,
+    kb: +(bestBlob.size / 1024).toFixed(1),
+    quality: Math.round(bestQuality * 100),
+    padded,
+    inRange: bestBlob.size >= minBytes && bestBlob.size <= maxBytes,
+  };
+}
+
+function loadImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error(`Could not load image: ${file.name}`));
+    };
+    img.src = url;
+  });
+}
+
+
+
+const PHOTO_PRESETS = {
+  ssc:      { label: 'SSC (CGL / CHSL / MTS)', width: 200, height: 230, minKB: 20, maxKB: 50 },
+  upsc:     { label: 'UPSC (CSE / OTR)',       width: 350, height: 350, minKB: 20, maxKB: 300 },
+  ibps:     { label: 'IBPS / SBI Banking',     width: 200, height: 230, minKB: 20, maxKB: 50 },
+  neet:     { label: 'NEET / JEE / CUET',      width: 200, height: 230, minKB: 10, maxKB: 200 },
+  passport: { label: 'India Passport Seva',    width: 630, height: 810, minKB: 20, maxKB: 250 },
+  usvisa:   { label: 'US Visa (DS-160)',       width: 600, height: 600, minKB: 20, maxKB: 240 },
+  schengen: { label: 'Schengen / UK Visa',     width: 413, height: 531, minKB: 20, maxKB: 200 },
+  custom:   { label: 'Custom Dimensions & KB', width: 300, height: 350, minKB: 20, maxKB: 100 },
+};
+
+async function renderPortalPhoto(img, opts) {
+  const {
+    width,
+    height,
+    minKB,
+    maxKB,
+    fitMode = 'cover', // 'cover' | 'contain'
+    zoom = 1.0,
+    panX = 0, // -100..100
+    panY = 0, // -100..100
+    rotation = 0, // 0, 90, 180, 270
+    addStamp = false,
+    stampName = '',
+    stampDate = '',
+  } = opts;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(40, Math.round(width));
+  canvas.height = Math.max(40, Math.round(height));
+  const ctx = canvas.getContext('2d');
+
+  // Pure white background
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Reserve bottom strip height if Name & Date stamp is active
+  const stampH = addStamp && (stampName.trim() || stampDate.trim())
+    ? Math.max(26, Math.round(canvas.height * 0.16))
+    : 0;
+  const photoAreaH = canvas.height - stampH;
+
+  // Create rotated source canvas if needed
+  const rotCanvas = document.createElement('canvas');
+  const swap = rotation % 180 !== 0;
+  rotCanvas.width = swap ? img.naturalHeight : img.naturalWidth;
+  rotCanvas.height = swap ? img.naturalWidth : img.naturalHeight;
+  const rctx = rotCanvas.getContext('2d');
+  rctx.translate(rotCanvas.width / 2, rotCanvas.height / 2);
+  rctx.rotate((rotation * Math.PI) / 180);
+  rctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+
+  const srcW = rotCanvas.width;
+  const srcH = rotCanvas.height;
+  const dstW = canvas.width;
+  const dstH = photoAreaH;
+
+  const baseScale =
+    fitMode === 'contain'
+      ? Math.min(dstW / srcW, dstH / srcH)
+      : Math.max(dstW / srcW, dstH / srcH);
+  const scale = baseScale * zoom;
+
+  const drawW = srcW * scale;
+  const drawH = srcH * scale;
+  const maxShiftX = Math.abs(drawW - dstW) * 0.5;
+  const maxShiftY = Math.abs(drawH - dstH) * 0.5;
+
+  const offsetX = (dstW - drawW) * 0.5 + (panX / 100) * Math.max(maxShiftX, dstW * 0.15);
+  const offsetY = (dstH - drawH) * 0.5 + (panY / 100) * Math.max(maxShiftY, dstH * 0.15);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, dstW, dstH);
+  ctx.clip();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(rotCanvas, offsetX, offsetY, drawW, drawH);
+  ctx.restore();
+
+  // Optional Name & Date of Photo (DOP) strip
+  if (stampH > 0) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, photoAreaH, canvas.width, stampH);
+    ctx.strokeStyle = '#d4d4d8';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, photoAreaH + 0.5);
+    ctx.lineTo(canvas.width, photoAreaH + 0.5);
+    ctx.stroke();
+
+    ctx.fillStyle = '#000000';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    const nameLine = stampName.trim().toUpperCase();
+    const dateLine = stampDate.trim() ? `DOP: ${stampDate.trim()}` : '';
+    const lines = [nameLine, dateLine].filter(Boolean);
+
+    const fontPx = Math.max(9, Math.floor((stampH / (lines.length === 2 ? 2.5 : 1.7))));
+    ctx.font = `700 ${fontPx}px Arial, Helvetica, sans-serif`;
+
+    if (lines.length === 2) {
+      ctx.fillText(lines[0], canvas.width / 2, photoAreaH + stampH * 0.32, canvas.width - 10);
+      ctx.fillText(lines[1], canvas.width / 2, photoAreaH + stampH * 0.72, canvas.width - 10);
+    } else if (lines.length === 1) {
+      ctx.fillText(lines[0], canvas.width / 2, photoAreaH + stampH * 0.52, canvas.width - 10);
+    }
+  }
+
+  const compressed = await compressCanvasToExactKb(canvas, minKB, maxKB);
+  return { canvas, ...compressed, width: canvas.width, height: canvas.height };
+}
+
+
+
+const SIG_PRESETS = {
+  ssc_sig:    { label: 'SSC / IBPS Signature', width: 140, height: 60,  minKB: 10, maxKB: 20 },
+  upsc_sig:   { label: 'UPSC Signature',       width: 350, height: 150, minKB: 20, maxKB: 100 },
+  neet_sig:   { label: 'NEET / JEE Signature', width: 240, height: 100, minKB: 4,  maxKB: 30 },
+  custom_sig: { label: 'Custom Signature',     width: 240, height: 90,  minKB: 10, maxKB: 30 },
+};
+
+/**
+ * Non-destructive signature cleanup:
+ * Lifts gray paper shadows to pure #FFFFFF while keeping pen strokes smooth and dark.
+ */
+async function renderCleanSignature(img, opts) {
+  const {
+    width,
+    height,
+    minKB,
+    maxKB,
+    cleanLevel = 55, // 0..100 paper whitening
+    inkBoost = 50,   // 0..100 ink darkening
+    autoTrim = true,
+    rotation = 0,
+  } = opts;
+
+  // Step 1: Rotate source onto working canvas
+  const rotCanvas = document.createElement('canvas');
+  const swap = rotation % 180 !== 0;
+  rotCanvas.width = swap ? img.naturalHeight : img.naturalWidth;
+  rotCanvas.height = swap ? img.naturalWidth : img.naturalHeight;
+  const rctx = rotCanvas.getContext('2d');
+  rctx.fillStyle = '#ffffff';
+  rctx.fillRect(0, 0, rotCanvas.width, rotCanvas.height);
+  rctx.translate(rotCanvas.width / 2, rotCanvas.height / 2);
+  rctx.rotate((rotation * Math.PI) / 180);
+  rctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+
+  // Downscale huge phone camera shots (>1400px) before pixel loop for instant speed
+  const maxWork = 1200;
+  const workScale = Math.min(1, maxWork / Math.max(rotCanvas.width, rotCanvas.height));
+  const workW = Math.max(1, Math.round(rotCanvas.width * workScale));
+  const workH = Math.max(1, Math.round(rotCanvas.height * workScale));
+
+  const workCanvas = document.createElement('canvas');
+  workCanvas.width = workW;
+  workCanvas.height = workH;
+  const wctx = workCanvas.getContext('2d');
+  wctx.drawImage(rotCanvas, 0, 0, workW, workH);
+
+  // Step 2: Non-destructive paper whitening + ink boost + bounding box detection
+  const imgData = wctx.getImageData(0, 0, workW, workH);
+  const d = imgData.data;
+
+  // Threshold maps cleanLevel (0..100) to white cutoff (245 down to 135)
+  const whiteCut = 245 - (cleanLevel / 100) * 110;
+  const darkGamma = 1 + (inkBoost / 100) * 1.4;
+
+  let minX = workW;
+  let minY = workH;
+  let maxX = 0;
+  let maxY = 0;
+  let foundInk = false;
+
+  for (let y = 0; y < workH; y++) {
+    for (let x = 0; x < workW; x++) {
+      const idx = (y * workW + x) * 4;
+      const r = d[idx];
+      const g = d[idx + 1];
+      const b = d[idx + 2];
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+      if (lum >= whiteCut) {
+        d[idx] = 255;
+        d[idx + 1] = 255;
+        d[idx + 2] = 255;
+      } else {
+        // Normalize darkness smoothly between 0 and whiteCut
+        const norm = Math.max(0, Math.min(1, lum / Math.max(1, whiteCut)));
+        const adj = Math.pow(norm, darkGamma) * 0.85;
+        const gray = Math.round(adj * 255);
+        d[idx] = gray;
+        d[idx + 1] = gray;
+        d[idx + 2] = gray;
+
+        if (lum < whiteCut - 15) {
+          foundInk = true;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+  }
+  wctx.putImageData(imgData, 0, 0);
+
+  // Step 3: Fit onto target dimensions with pure white margin
+  const outCanvas = document.createElement('canvas');
+  outCanvas.width = Math.max(40, Math.round(width));
+  outCanvas.height = Math.max(20, Math.round(height));
+  const octx = outCanvas.getContext('2d');
+  octx.fillStyle = '#ffffff';
+  octx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+
+  let sx = 0;
+  let sy = 0;
+  let sw = workW;
+  let sh = workH;
+
+  if (autoTrim && foundInk && maxX > minX && maxY > minY) {
+    const padX = Math.round((maxX - minX) * 0.08) + 6;
+    const padY = Math.round((maxY - minY) * 0.12) + 6;
+    sx = Math.max(0, minX - padX);
+    sy = Math.max(0, minY - padY);
+    sw = Math.min(workW - sx, maxX - minX + padX * 2);
+    sh = Math.min(workH - sy, maxY - minY + padY * 2);
+  }
+
+  const innerPad = 0.92;
+  const fitScale = Math.min((outCanvas.width * innerPad) / sw, (outCanvas.height * innerPad) / sh);
+  const dw = sw * fitScale;
+  const dh = sh * fitScale;
+  const dx = (outCanvas.width - dw) / 2;
+  const dy = (outCanvas.height - dh) / 2;
+
+  octx.imageSmoothingEnabled = true;
+  octx.imageSmoothingQuality = 'high';
+  octx.drawImage(workCanvas, sx, sy, sw, sh, dx, dy, dw, dh);
+
+  const compressed = await compressCanvasToExactKb(outCanvas, minKB, maxKB);
+  return { canvas: outCanvas, ...compressed, width: outCanvas.width, height: outCanvas.height };
+}
+
+
+
+let pdfLibPromise = null;
+let pdfJsPromise = null;
+
+async function getPdfLib() {
+  if (!pdfLibPromise) {
+    pdfLibPromise = import('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm');
+  }
+  return pdfLibPromise;
+}
+
+async function getPdfJs() {
+  if (!pdfJsPromise) {
+    pdfJsPromise = (async () => {
+      const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc =
+        'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs';
+      return pdfjs;
+    })();
+  }
+  return pdfJsPromise;
+}
+
+/**
+ * Compresses an existing PDF strictly under targetKB by rasterizing pages locally
+ * and binary-searching JPEG quality + scale until size <= targetKB.
+ */
+async function compressPdfUnderKb(file, targetKB, onProgress) {
+  const targetBytes = Math.max(15 * 1024, Math.round(targetKB * 1024));
+  onProgress?.(0.05, 'Loading PDF engine...');
+
+  const [{ PDFDocument }, pdfjs] = await Promise.all([getPdfLib(), getPdfJs()]);
+  const rawBytes = await file.arrayBuffer();
+  const pdf = await pdfjs.getDocument({ data: rawBytes }).promise;
+  const pageCount = pdf.numPages;
+
+  const scales = [1.4, 1.1, 0.85, 0.65];
+  let bestBytes = null;
+
+  for (let sIdx = 0; sIdx < scales.length; sIdx++) {
+    const scale = scales[sIdx];
+    const pageCanvases = [];
+
+    for (let p = 1; p <= pageCount; p++) {
+      onProgress?.(0.1 + 0.3 * (p / pageCount), `Rendering page ${p}/${pageCount} (${scale}x)...`);
+      const page = await pdf.getPage(p);
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(viewport.width));
+      canvas.height = Math.max(1, Math.round(viewport.height));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      pageCanvases.push({ canvas, wPt: viewport.width / scale, hPt: viewport.height / scale });
+    }
+
+    const buildWithQuality = async (q) => {
+      const doc = await PDFDocument.create();
+      for (const item of pageCanvases) {
+        const jpgBlob = await canvasToBlob(item.canvas, 'image/jpeg', q);
+        const jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+        const jpgImg = await doc.embedJpg(jpgBytes);
+        const page = doc.addPage([item.wPt, item.hPt]);
+        page.drawImage(jpgImg, { x: 0, y: 0, width: item.wPt, height: item.hPt });
+      }
+      return await doc.save();
+    };
+
+    // Binary search quality at this scale
+    let low = 0.12;
+    let high = 0.88;
+    let candidate = await buildWithQuality(high);
+
+    if (candidate.length <= targetBytes) {
+      bestBytes = candidate;
+      break;
+    }
+
+    let minTest = await buildWithQuality(low);
+    bestBytes = minTest;
+
+    if (minTest.length <= targetBytes) {
+      let okBytes = minTest;
+      for (let iter = 0; iter < 6; iter++) {
+        const mid = (low + high) * 0.5;
+        onProgress?.(0.45 + 0.5 * (iter / 6), `Optimizing size (quality ${Math.round(mid * 100)}%)...`);
+        const testBytes = await buildWithQuality(mid);
+        if (testBytes.length <= targetBytes) {
+          okBytes = testBytes;
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+      bestBytes = okBytes;
+      break;
+    }
+    // Otherwise try next smaller scale
+  }
+
+  onProgress?.(1, 'Done!');
+  const blob = new Blob([bestBytes], { type: 'application/pdf' });
+  return {
+    blob,
+    kb: +(blob.size / 1024).toFixed(1),
+    underLimit: blob.size <= targetBytes,
+    pageCount,
+  };
+}
+
+/**
+ * Combines Front & Back ID card images (e.g. Aadhaar / PAN / Passport)
+ * onto one clean A4 PDF strictly under targetKB.
+ */
+async function buildIdCardA4Pdf(frontImg, backImg, targetKB, grayscale = false) {
+  const targetBytes = Math.max(20 * 1024, Math.round(targetKB * 1024));
+  const { PDFDocument } = await getPdfLib();
+
+  // Render A4 layout onto canvas (1240 x 1754 @ 150dpi)
+  const a4W = 1240;
+  const a4H = 1754;
+  const canvas = document.createElement('canvas');
+  canvas.width = a4W;
+  canvas.height = a4H;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, a4W, a4H);
+
+  if (grayscale) {
+    ctx.filter = 'grayscale(100%) contrast(108%)';
+  }
+
+  const drawSlot = (img, slotTopY, slotH) => {
+    if (!img) return;
+    const maxW = a4W * 0.78;
+    const maxH = slotH * 0.86;
+    const scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
+    const dw = img.naturalWidth * scale;
+    const dh = img.naturalHeight * scale;
+    const dx = (a4W - dw) / 2;
+    const dy = slotTopY + (slotH - dh) / 2;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.save();
+    ctx.filter = 'none';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(dx, dy, dw, dh);
+    ctx.restore();
+  };
+
+  if (frontImg && backImg) {
+    drawSlot(frontImg, 90, 740);
+    drawSlot(backImg, 890, 740);
+  } else {
+    drawSlot(frontImg || backImg, 160, 1400);
+  }
+
+  const buildPdf = async (q) => {
+    const doc = await PDFDocument.create();
+    const jpgBlob = await canvasToBlob(canvas, 'image/jpeg', q);
+    const jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+    const jpgImg = await doc.embedJpg(jpgBytes);
+    const page = doc.addPage([595.28, 841.89]); // A4 in points
+    page.drawImage(jpgImg, { x: 0, y: 0, width: 595.28, height: 841.89 });
+    return await doc.save();
+  };
+
+  let low = 0.12;
+  let high = 0.92;
+  let best = await buildPdf(high);
+  if (best.length > targetBytes) {
+    let ok = await buildPdf(low);
+    for (let i = 0; i < 7; i++) {
+      const mid = (low + high) * 0.5;
+      const cand = await buildPdf(mid);
+      if (cand.length <= targetBytes) {
+        ok = cand;
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+    best = ok;
+  }
+
+  const blob = new Blob([best], { type: 'application/pdf' });
+  return {
+    blob,
+    kb: +(blob.size / 1024).toFixed(1),
+    underLimit: blob.size <= targetBytes,
+  };
+}
+
+
+
+// Register minimal offline Service Worker when hosted over HTTPS / localhost
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+// --- TABS ---
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach((b) => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-selected', String(b === btn));
+    });
+    document.querySelectorAll('.panel').forEach((p) => {
+      p.classList.toggle('hidden', p.id !== `tab-${tab}`);
+    });
+  });
+});
+
+// ======================================================
+// TAB 1: PORTAL PHOTO RESIZER
+// ======================================================
+const photoState = {
+  img: null,
+  fitMode: 'cover',
+  rotation: 0,
+  lastUrl: null,
+};
+
+const photoPresetEl = document.getElementById('photoPreset');
+const photoW = document.getElementById('photoW');
+const photoH = document.getElementById('photoH');
+const photoMinKb = document.getElementById('photoMinKb');
+const photoMaxKb = document.getElementById('photoMaxKb');
+const photoDrop = document.getElementById('photoDrop');
+const photoInput = document.getElementById('photoInput');
+const photoFileLabel = document.getElementById('photoFileLabel');
+const photoRotateBtn = document.getElementById('photoRotateBtn');
+const photoZoom = document.getElementById('photoZoom');
+const photoPanX = document.getElementById('photoPanX');
+const photoPanY = document.getElementById('photoPanY');
+const photoZoomVal = document.getElementById('photoZoomVal');
+const photoPanXVal = document.getElementById('photoPanXVal');
+const photoPanYVal = document.getElementById('photoPanYVal');
+const photoStampToggle = document.getElementById('photoStampToggle');
+const stampFields = document.getElementById('stampFields');
+const stampName = document.getElementById('stampName');
+const stampDate = document.getElementById('stampDate');
+const photoPreviewCanvas = document.getElementById('photoPreviewCanvas');
+const photoStats = document.getElementById('photoStats');
+const photoDownload = document.getElementById('photoDownload');
+const demoPhotoBtn = document.getElementById('demoPhotoBtn');
+
+Object.entries(PHOTO_PRESETS).forEach(([key, p]) => {
+  const opt = document.createElement('option');
+  opt.value = key;
+  opt.textContent = `${p.label} (${p.width}x${p.height}px, ${p.minKB}-${p.maxKB}KB)`;
+  photoPresetEl.appendChild(opt);
+});
+
+photoPresetEl.addEventListener('change', () => {
+  const p = PHOTO_PRESETS[photoPresetEl.value];
+  if (!p) return;
+  photoW.value = p.width;
+  photoH.value = p.height;
+  photoMinKb.value = p.minKB;
+  photoMaxKb.value = p.maxKB;
+  updatePhotoOutput();
+});
+
+[photoW, photoH, photoMinKb, photoMaxKb].forEach((el) => {
+  el.addEventListener('input', () => {
+    photoPresetEl.value = 'custom';
+    updatePhotoOutput();
+  });
+});
+
+bindDropzone(photoDrop, photoInput, async (file) => {
+  photoState.img = await loadImageFile(file);
+  photoState.rotation = 0;
+  photoFileLabel.textContent = `Loaded: ${file.name} (${photoState.img.naturalWidth}x${photoState.img.naturalHeight})`;
+  updatePhotoOutput();
+});
+
+document.querySelectorAll('#tab-photo .pill-btn[data-fit]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tab-photo .pill-btn[data-fit]').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    photoState.fitMode = btn.dataset.fit;
+    updatePhotoOutput();
+  });
+});
+
+photoRotateBtn.addEventListener('click', () => {
+  photoState.rotation = (photoState.rotation + 90) % 360;
+  updatePhotoOutput();
+});
+
+[photoZoom, photoPanX, photoPanY].forEach((sl) => {
+  sl.addEventListener('input', () => {
+    photoZoomVal.textContent = `${parseFloat(photoZoom.value).toFixed(2)}x`;
+    photoPanXVal.textContent = photoPanX.value;
+    photoPanYVal.textContent = photoPanY.value;
+    updatePhotoOutput();
+  });
+});
+
+photoStampToggle.addEventListener('change', () => {
+  stampFields.classList.toggle('hidden', !photoStampToggle.checked);
+  if (photoStampToggle.checked && !stampDate.value) {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    stampDate.value = `${dd}-${mm}-${now.getFullYear()}`;
+  }
+  updatePhotoOutput();
+});
+[stampName, stampDate].forEach((el) => el.addEventListener('input', updatePhotoOutput));
+
+demoPhotoBtn.addEventListener('click', async () => {
+  photoState.img = await makeSamplePortraitImage();
+  photoState.rotation = 0;
+  photoFileLabel.textContent = 'Loaded: Sample Passport Portrait (800x1000)';
+  updatePhotoOutput();
+});
+
+async function updatePhotoOutput() {
+  if (!photoState.img) return;
+  const w = parseInt(photoW.value, 10) || 200;
+  const h = parseInt(photoH.value, 10) || 230;
+  const minKB = parseFloat(photoMinKb.value) || 20;
+  const maxKB = parseFloat(photoMaxKb.value) || 50;
+
+  const res = await renderPortalPhoto(photoState.img, {
+    width: w,
+    height: h,
+    minKB,
+    maxKB,
+    fitMode: photoState.fitMode,
+    zoom: parseFloat(photoZoom.value),
+    panX: parseFloat(photoPanX.value),
+    panY: parseFloat(photoPanY.value),
+    rotation: photoState.rotation,
+    addStamp: photoStampToggle.checked,
+    stampName: stampName.value,
+    stampDate: stampDate.value,
+  });
+
+  photoPreviewCanvas.width = res.width;
+  photoPreviewCanvas.height = res.height;
+  photoPreviewCanvas.getContext('2d').drawImage(res.canvas, 0, 0);
+
+  if (photoState.lastUrl) URL.revokeObjectURL(photoState.lastUrl);
+  photoState.lastUrl = URL.createObjectURL(res.blob);
+  photoDownload.href = photoState.lastUrl;
+  photoDownload.download = `${photoPresetEl.value}_photo_${res.width}x${res.height}_${res.kb}kb.jpg`;
+  photoDownload.classList.remove('disabled-link');
+
+  photoStats.classList.remove('ok', 'warn');
+  photoStats.classList.add(res.inRange ? 'ok' : 'warn');
+  photoStats.textContent = `${res.kb} KB | ${res.width}x${res.height} px | ${
+    res.inRange ? `IN RANGE (${minKB}-${maxKB} KB)` : `Closest fit (target ${minKB}-${maxKB} KB)`
+  }`;
+}
+
+// ======================================================
+// TAB 2: SIGNATURE CLEANER
+// ======================================================
+const sigState = {
+  img: null,
+  rotation: 0,
+  lastUrl: null,
+};
+
+const sigPresetEl = document.getElementById('sigPreset');
+const sigW = document.getElementById('sigW');
+const sigH = document.getElementById('sigH');
+const sigMinKb = document.getElementById('sigMinKb');
+const sigMaxKb = document.getElementById('sigMaxKb');
+const sigDrop = document.getElementById('sigDrop');
+const sigInput = document.getElementById('sigInput');
+const sigFileLabel = document.getElementById('sigFileLabel');
+const sigAutoTrim = document.getElementById('sigAutoTrim');
+const sigRotateBtn = document.getElementById('sigRotateBtn');
+const sigClean = document.getElementById('sigClean');
+const sigInk = document.getElementById('sigInk');
+const sigCleanVal = document.getElementById('sigCleanVal');
+const sigInkVal = document.getElementById('sigInkVal');
+const sigPreviewCanvas = document.getElementById('sigPreviewCanvas');
+const sigStats = document.getElementById('sigStats');
+const sigDownload = document.getElementById('sigDownload');
+const demoSigBtn = document.getElementById('demoSigBtn');
+
+Object.entries(SIG_PRESETS).forEach(([key, p]) => {
+  const opt = document.createElement('option');
+  opt.value = key;
+  opt.textContent = `${p.label} (${p.width}x${p.height}px, ${p.minKB}-${p.maxKB}KB)`;
+  sigPresetEl.appendChild(opt);
+});
+
+sigPresetEl.addEventListener('change', () => {
+  const p = SIG_PRESETS[sigPresetEl.value];
+  if (!p) return;
+  sigW.value = p.width;
+  sigH.value = p.height;
+  sigMinKb.value = p.minKB;
+  sigMaxKb.value = p.maxKB;
+  updateSigOutput();
+});
+
+[sigW, sigH, sigMinKb, sigMaxKb].forEach((el) => {
+  el.addEventListener('input', () => {
+    sigPresetEl.value = 'custom_sig';
+    updateSigOutput();
+  });
+});
+
+bindDropzone(sigDrop, sigInput, async (file) => {
+  sigState.img = await loadImageFile(file);
+  sigState.rotation = 0;
+  sigFileLabel.textContent = `Loaded: ${file.name}`;
+  updateSigOutput();
+});
+
+sigRotateBtn.addEventListener('click', () => {
+  sigState.rotation = (sigState.rotation + 90) % 360;
+  updateSigOutput();
+});
+sigAutoTrim.addEventListener('change', updateSigOutput);
+[sigClean, sigInk].forEach((sl) => {
+  sl.addEventListener('input', () => {
+    sigCleanVal.textContent = sigClean.value;
+    sigInkVal.textContent = sigInk.value;
+    updateSigOutput();
+  });
+});
+
+demoSigBtn.addEventListener('click', async () => {
+  sigState.img = await makeSampleSignatureImage();
+  sigState.rotation = 0;
+  sigFileLabel.textContent = 'Loaded: Sample Paper Signature';
+  updateSigOutput();
+});
+
+async function updateSigOutput() {
+  if (!sigState.img) return;
+  const w = parseInt(sigW.value, 10) || 140;
+  const h = parseInt(sigH.value, 10) || 60;
+  const minKB = parseFloat(sigMinKb.value) || 10;
+  const maxKB = parseFloat(sigMaxKb.value) || 20;
+
+  const res = await renderCleanSignature(sigState.img, {
+    width: w,
+    height: h,
+    minKB,
+    maxKB,
+    cleanLevel: parseInt(sigClean.value, 10),
+    inkBoost: parseInt(sigInk.value, 10),
+    autoTrim: sigAutoTrim.checked,
+    rotation: sigState.rotation,
+  });
+
+  sigPreviewCanvas.width = res.width;
+  sigPreviewCanvas.height = res.height;
+  sigPreviewCanvas.getContext('2d').drawImage(res.canvas, 0, 0);
+
+  if (sigState.lastUrl) URL.revokeObjectURL(sigState.lastUrl);
+  sigState.lastUrl = URL.createObjectURL(res.blob);
+  sigDownload.href = sigState.lastUrl;
+  sigDownload.download = `${sigPresetEl.value}_${res.width}x${res.height}_${res.kb}kb.jpg`;
+  sigDownload.classList.remove('disabled-link');
+
+  sigStats.classList.remove('ok', 'warn');
+  sigStats.classList.add(res.inRange ? 'ok' : 'warn');
+  sigStats.textContent = `${res.kb} KB | ${res.width}x${res.height} px | ${
+    res.inRange ? `IN RANGE (${minKB}-${maxKB} KB)` : `Closest fit (target ${minKB}-${maxKB} KB)`
+  }`;
+}
+
+// ======================================================
+// TAB 3: PDF COMPRESSOR & FRONT/BACK ID CARD COMBINER
+// ======================================================
+let selectedPdfFile = null;
+let lastPdfUrl = null;
+const pdfTargetKb = document.getElementById('pdfTargetKb');
+const pdfDrop = document.getElementById('pdfDrop');
+const pdfInput = document.getElementById('pdfInput');
+const pdfFileLabel = document.getElementById('pdfFileLabel');
+const compressPdfBtn = document.getElementById('compressPdfBtn');
+const pdfStatus = document.getElementById('pdfStatus');
+const pdfDownload = document.getElementById('pdfDownload');
+
+document.querySelectorAll('.pdf-quick').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pdf-quick').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    pdfTargetKb.value = btn.dataset.kb;
+  });
+});
+
+bindDropzone(pdfDrop, pdfInput, async (file) => {
+  selectedPdfFile = file;
+  pdfFileLabel.textContent = `Loaded: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+  compressPdfBtn.disabled = false;
+  pdfDownload.classList.add('hidden');
+  pdfStatus.classList.remove('ok', 'warn');
+  pdfStatus.textContent = 'Ready to compress under target KB';
+});
+
+compressPdfBtn.addEventListener('click', async () => {
+  if (!selectedPdfFile) return;
+  compressPdfBtn.disabled = true;
+  pdfDownload.classList.add('hidden');
+  pdfStatus.classList.remove('ok', 'warn');
+
+  try {
+    const target = parseFloat(pdfTargetKb.value) || 200;
+    const res = await compressPdfUnderKb(selectedPdfFile, target, (_, msg) => {
+      pdfStatus.textContent = msg;
+    });
+    if (lastPdfUrl) URL.revokeObjectURL(lastPdfUrl);
+    lastPdfUrl = URL.createObjectURL(res.blob);
+    pdfDownload.href = lastPdfUrl;
+    pdfDownload.download = `compressed_${res.kb}kb.pdf`;
+    pdfDownload.classList.remove('hidden');
+    pdfStatus.classList.add(res.underLimit ? 'ok' : 'warn');
+    pdfStatus.textContent = `${res.kb} KB (${res.pageCount} pages) | ${
+      res.underLimit ? `Under ${target} KB limit` : `Minimum possible size reached`
+    }`;
+  } catch (err) {
+    pdfStatus.classList.add('warn');
+    pdfStatus.textContent = `PDF error: ${err.message}`;
+  } finally {
+    compressPdfBtn.disabled = false;
+  }
+});
+
+// Front + Back ID Card Combiner
+let idFrontImg = null;
+let idBackImg = null;
+let lastIdPdfUrl = null;
+const idFrontDrop = document.getElementById('idFrontDrop');
+const idFrontInput = document.getElementById('idFrontInput');
+const idFrontLabel = document.getElementById('idFrontLabel');
+const idBackDrop = document.getElementById('idBackDrop');
+const idBackInput = document.getElementById('idBackInput');
+const idBackLabel = document.getElementById('idBackLabel');
+const idPdfMaxKb = document.getElementById('idPdfMaxKb');
+const idGrayscale = document.getElementById('idGrayscale');
+const buildIdPdfBtn = document.getElementById('buildIdPdfBtn');
+const idPdfStatus = document.getElementById('idPdfStatus');
+const idPdfDownload = document.getElementById('idPdfDownload');
+
+bindDropzone(idFrontDrop, idFrontInput, async (file) => {
+  idFrontImg = await loadImageFile(file);
+  idFrontLabel.textContent = `Front: ${file.name}`;
+  buildIdPdfBtn.disabled = false;
+});
+bindDropzone(idBackDrop, idBackInput, async (file) => {
+  idBackImg = await loadImageFile(file);
+  idBackLabel.textContent = `Back: ${file.name}`;
+  buildIdPdfBtn.disabled = false;
+});
+
+buildIdPdfBtn.addEventListener('click', async () => {
+  if (!idFrontImg && !idBackImg) return;
+  buildIdPdfBtn.disabled = true;
+  idPdfDownload.classList.add('hidden');
+  idPdfStatus.classList.remove('ok', 'warn');
+  idPdfStatus.textContent = 'Building 1-page A4 PDF...';
+
+  try {
+    const target = parseFloat(idPdfMaxKb.value) || 200;
+    const res = await buildIdCardA4Pdf(idFrontImg, idBackImg, target, idGrayscale.checked);
+    if (lastIdPdfUrl) URL.revokeObjectURL(lastIdPdfUrl);
+    lastIdPdfUrl = URL.createObjectURL(res.blob);
+    idPdfDownload.href = lastIdPdfUrl;
+    idPdfDownload.download = `id_card_a4_${res.kb}kb.pdf`;
+    idPdfDownload.classList.remove('hidden');
+    idPdfStatus.classList.add(res.underLimit ? 'ok' : 'warn');
+    idPdfStatus.textContent = `${res.kb} KB | A4 1-page PDF ${res.underLimit ? `(under ${target} KB)` : ''}`;
+  } catch (err) {
+    idPdfStatus.classList.add('warn');
+    idPdfStatus.textContent = `ID PDF error: ${err.message}`;
+  } finally {
+    buildIdPdfBtn.disabled = false;
+  }
+});
+
+// --- HELPERS ---
+function bindDropzone(el, input, onFile) {
+  el.addEventListener('click', () => input.click());
+  el.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    el.classList.add('dragover');
+  });
+  el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+  el.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    el.classList.remove('dragover');
+    const f = e.dataTransfer.files?.[0];
+    if (f) await onFile(f);
+  });
+  input.addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (f) await onFile(f);
+  });
+}
+
+function makeSamplePortraitImage() {
+  const c = document.createElement('canvas');
+  c.width = 800;
+  c.height = 1000;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(0, 0, c.width, c.height);
+  // Shoulders
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.ellipse(400, 960, 290, 240, 0, Math.PI, Math.PI * 2);
+  ctx.fill();
+  // Neck & Head
+  ctx.fillStyle = '#d99b78';
+  ctx.fillRect(345, 580, 110, 140);
+  ctx.beginPath();
+  ctx.ellipse(400, 440, 155, 200, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Hair
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath();
+  ctx.ellipse(400, 310, 158, 100, 0, Math.PI, Math.PI * 2);
+  ctx.fill();
+  return new Promise((res) => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.src = c.toDataURL('image/png');
+  });
+}
+
+function makeSampleSignatureImage() {
+  const c = document.createElement('canvas');
+  c.width = 700;
+  c.height = 300;
+  const ctx = c.getContext('2d');
+  // Slightly shaded off-white paper to demonstrate cleanup
+  const grad = ctx.createLinearGradient(0, 0, 700, 300);
+  grad.addColorStop(0, '#cbd5e1');
+  grad.addColorStop(1, '#e2e8f0');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 700, 300);
+
+  ctx.strokeStyle = '#1e3a8a';
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(110, 195);
+  ctx.bezierCurveTo(150, 75, 210, 80, 215, 190);
+  ctx.bezierCurveTo(220, 230, 280, 120, 330, 165);
+  ctx.bezierCurveTo(370, 200, 420, 115, 480, 160);
+  ctx.lineTo(590, 145);
+  ctx.stroke();
+
+  return new Promise((res) => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.src = c.toDataURL('image/png');
+  });
+}
+
+</script>
+</body>
+</html>
