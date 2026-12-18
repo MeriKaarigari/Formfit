@@ -357,6 +357,78 @@ body {
   accent-color: var(--green);
 }
 
+.bg-box {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bg-box-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bg-status {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.bg-status.error {
+  color: #fca5a5;
+}
+
+.bg-status.ready {
+  color: #6ee7b7;
+}
+
+.bg-colors {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bg-color-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.bg-swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: inline-block;
+}
+
+.bg-custom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bg-custom-pill input[type='color'] {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
 /* Preview Card */
 .preview-card {
   display: flex;
@@ -519,7 +591,7 @@ body {
   }
 }
 
-</style>
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -609,6 +681,27 @@ body {
             <div class="slider-row">
               <label>Move Up / Down <span id="photoPanYVal">0</span></label>
               <input id="photoPanY" type="range" min="-100" max="100" step="2" value="0" />
+            </div>
+          </div>
+
+          <div class="bg-box">
+            <div class="row-between">
+              <span class="bg-box-title">AI Background Remover (100% On-Device)</span>
+              <div class="pill-group">
+                <button id="removeBgBtn" class="btn btn-secondary btn-sm" type="button">Remove Background (AI)</button>
+                <button id="restoreBgBtn" class="btn btn-ghost btn-sm hidden" type="button">Restore Original</button>
+              </div>
+            </div>
+            <div id="bgStatusText" class="bg-status">First run downloads ~40MB AI model to browser. Photo stays on your device.</div>
+            <div id="bgColorControls" class="bg-colors hidden">
+              <span class="bg-color-label">Background:</span>
+              <button class="pill-btn bg-swatch-btn active" data-bg="#ffffff" type="button"><span class="swatch-dot" style="background:#ffffff"></span>White</button>
+              <button class="pill-btn bg-swatch-btn" data-bg="#dbeafe" type="button"><span class="swatch-dot" style="background:#dbeafe"></span>Exam Blue</button>
+              <button class="pill-btn bg-swatch-btn" data-bg="#f1f5f9" type="button"><span class="swatch-dot" style="background:#f1f5f9"></span>Light Gray</button>
+              <label class="pill-btn bg-custom-pill" title="Pick custom background color">
+                <span>Custom</span>
+                <input id="bgCustomColor" type="color" value="#ffffff" />
+              </label>
             </div>
           </div>
 
@@ -782,7 +875,8 @@ body {
     <span>FormFit | 100% Client-Side Portal Document Studio | Zero Ads | Zero Server Uploads</span>
   </footer>
 
-  <script type="module">
+  <script>
+// --- exactKb.js ---
 /**
  * FormFit Exact-KB Compression Engine
  * Uses binary search over JPEG quality + spec-compliant JPEG COM segment padding
@@ -915,7 +1009,64 @@ function loadImageFile(file) {
   });
 }
 
+// --- bgTool.js ---
 
+let cachedRemoveBgFn = null;
+
+async function getBgRemover() {
+  if (cachedRemoveBgFn) return cachedRemoveBgFn;
+  const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+  const fn = mod.default || mod.removeBackground;
+  if (typeof fn !== 'function') {
+    throw new Error('Could not load browser AI background model.');
+  }
+  cachedRemoveBgFn = fn;
+  return fn;
+}
+
+async function toInputBlob(sourceFileOrImg) {
+  if (sourceFileOrImg instanceof Blob) {
+    return sourceFileOrImg;
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = sourceFileOrImg.naturalWidth || sourceFileOrImg.width || 800;
+  canvas.height = sourceFileOrImg.naturalHeight || sourceFileOrImg.height || 1000;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(sourceFileOrImg, 0, 0, canvas.width, canvas.height);
+  return await new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error('Failed to encode image for AI processing.'))),
+      'image/png'
+    );
+  });
+}
+
+async function removeImageBackground(sourceFileOrImg, onProgress) {
+  const inputBlob = await toInputBlob(sourceFileOrImg);
+  if (typeof onProgress === 'function') {
+    onProgress('Loading AI model in browser (cached after 1st run)...');
+  }
+  const removeBackground = await getBgRemover();
+  const resultBlob = await removeBackground(inputBlob, {
+    progress: (key, current, total) => {
+      if (typeof onProgress !== 'function') return;
+      if (total > 0) {
+        const pct = Math.min(100, Math.round((current / total) * 100));
+        const label = String(key || '').includes('compute')
+          ? 'Cutting out subject on-device...'
+          : 'Downloading AI model to browser...';
+        onProgress(`${label} ${pct}%`);
+      } else {
+        onProgress('Processing photo on your device...');
+      }
+    },
+  });
+  const cutoutFile = new File([resultBlob], 'cutout.png', { type: 'image/png' });
+  const img = await loadImageFile(cutoutFile);
+  return { img, blob: resultBlob };
+}
+
+// --- photoTool.js ---
 
 const PHOTO_PRESETS = {
   ssc:      { label: 'SSC (CGL / CHSL / MTS)', width: 200, height: 230, minKB: 20, maxKB: 50 },
@@ -939,6 +1090,7 @@ async function renderPortalPhoto(img, opts) {
     panX = 0, // -100..100
     panY = 0, // -100..100
     rotation = 0, // 0, 90, 180, 270
+    bgColor = '#ffffff',
     addStamp = false,
     stampName = '',
     stampDate = '',
@@ -949,8 +1101,8 @@ async function renderPortalPhoto(img, opts) {
   canvas.height = Math.max(40, Math.round(height));
   const ctx = canvas.getContext('2d');
 
-  // Pure white background
-  ctx.fillStyle = '#ffffff';
+  // Solid background (white by default, or user-selected color after cutout)
+  ctx.fillStyle = bgColor || '#ffffff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // Reserve bottom strip height if Name & Date stamp is active
@@ -1031,7 +1183,7 @@ async function renderPortalPhoto(img, opts) {
   return { canvas, ...compressed, width: canvas.width, height: canvas.height };
 }
 
-
+// --- signatureTool.js ---
 
 const SIG_PRESETS = {
   ssc_sig:    { label: 'SSC / IBPS Signature', width: 140, height: 60,  minKB: 10, maxKB: 20 },
@@ -1164,7 +1316,7 @@ async function renderCleanSignature(img, opts) {
   return { canvas: outCanvas, ...compressed, width: outCanvas.width, height: outCanvas.height };
 }
 
-
+// --- pdfTool.js ---
 
 let pdfLibPromise = null;
 let pdfJsPromise = null;
@@ -1359,7 +1511,7 @@ async function buildIdCardA4Pdf(frontImg, backImg, targetKB, grayscale = false) 
   };
 }
 
-
+// --- app.js ---
 
 // Register minimal offline Service Worker when hosted over HTTPS / localhost
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -1385,6 +1537,11 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
 // ======================================================
 const photoState = {
   img: null,
+  rawImg: null,
+  rawFile: null,
+  cutoutImg: null,
+  useCutout: false,
+  bgColor: '#ffffff',
   fitMode: 'cover',
   rotation: 0,
   lastUrl: null,
@@ -1413,6 +1570,20 @@ const photoPreviewCanvas = document.getElementById('photoPreviewCanvas');
 const photoStats = document.getElementById('photoStats');
 const photoDownload = document.getElementById('photoDownload');
 const demoPhotoBtn = document.getElementById('demoPhotoBtn');
+const removeBgBtn = document.getElementById('removeBgBtn');
+const restoreBgBtn = document.getElementById('restoreBgBtn');
+const bgStatusText = document.getElementById('bgStatusText');
+const bgColorControls = document.getElementById('bgColorControls');
+const bgCustomColor = document.getElementById('bgCustomColor');
+
+function resetPhotoBgState() {
+  photoState.cutoutImg = null;
+  photoState.useCutout = false;
+  restoreBgBtn.classList.add('hidden');
+  bgColorControls.classList.add('hidden');
+  bgStatusText.classList.remove('error', 'ready');
+  bgStatusText.textContent = 'First run downloads ~40MB AI model to browser. Photo stays on your device.';
+}
 
 Object.entries(PHOTO_PRESETS).forEach(([key, p]) => {
   const opt = document.createElement('option');
@@ -1439,8 +1610,12 @@ photoPresetEl.addEventListener('change', () => {
 });
 
 bindDropzone(photoDrop, photoInput, async (file) => {
-  photoState.img = await loadImageFile(file);
+  const loaded = await loadImageFile(file);
+  photoState.rawFile = file;
+  photoState.rawImg = loaded;
+  photoState.img = loaded;
   photoState.rotation = 0;
+  resetPhotoBgState();
   photoFileLabel.textContent = `Loaded: ${file.name} (${photoState.img.naturalWidth}x${photoState.img.naturalHeight})`;
   updatePhotoOutput();
 });
@@ -1481,9 +1656,82 @@ photoStampToggle.addEventListener('change', () => {
 [stampName, stampDate].forEach((el) => el.addEventListener('input', updatePhotoOutput));
 
 demoPhotoBtn.addEventListener('click', async () => {
-  photoState.img = await makeSamplePortraitImage();
+  const sample = await makeSamplePortraitImage();
+  photoState.rawFile = null;
+  photoState.rawImg = sample;
+  photoState.img = sample;
   photoState.rotation = 0;
+  resetPhotoBgState();
   photoFileLabel.textContent = 'Loaded: Sample Passport Portrait (800x1000)';
+  updatePhotoOutput();
+});
+
+removeBgBtn.addEventListener('click', async () => {
+  if (!photoState.rawImg) {
+    bgStatusText.classList.remove('ready');
+    bgStatusText.classList.add('error');
+    bgStatusText.textContent = 'Upload a photo (or tap Try Sample) first.';
+    return;
+  }
+  if (photoState.cutoutImg) {
+    photoState.useCutout = true;
+    photoState.img = photoState.cutoutImg;
+    restoreBgBtn.classList.remove('hidden');
+    bgColorControls.classList.remove('hidden');
+    bgStatusText.classList.remove('error');
+    bgStatusText.classList.add('ready');
+    bgStatusText.textContent = 'Background removed on-device. Pick a background color below.';
+    updatePhotoOutput();
+    return;
+  }
+  removeBgBtn.disabled = true;
+  removeBgBtn.textContent = 'Removing...';
+  bgStatusText.classList.remove('error', 'ready');
+  try {
+    const res = await removeImageBackground(photoState.rawFile || photoState.rawImg, (msg) => {
+      bgStatusText.textContent = msg;
+    });
+    photoState.cutoutImg = res.img;
+    photoState.useCutout = true;
+    photoState.img = res.img;
+    restoreBgBtn.classList.remove('hidden');
+    bgColorControls.classList.remove('hidden');
+    bgStatusText.classList.add('ready');
+    bgStatusText.textContent = 'Background removed on-device. Pick a background color below.';
+    await updatePhotoOutput();
+  } catch (err) {
+    bgStatusText.classList.add('error');
+    bgStatusText.textContent = `AI model could not load (${err && err.message ? err.message : 'check internet for 1st-run ~40MB model cache'}). Normal resizing still works.`;
+  } finally {
+    removeBgBtn.disabled = false;
+    removeBgBtn.textContent = 'Remove Background (AI)';
+  }
+});
+
+restoreBgBtn.addEventListener('click', () => {
+  if (!photoState.rawImg) return;
+  photoState.useCutout = false;
+  photoState.img = photoState.rawImg;
+  restoreBgBtn.classList.add('hidden');
+  bgColorControls.classList.add('hidden');
+  bgStatusText.classList.remove('error', 'ready');
+  bgStatusText.textContent = 'Original photo restored. Click Remove Background (AI) to re-apply.';
+  updatePhotoOutput();
+});
+
+document.querySelectorAll('.bg-swatch-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.bg-swatch-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    photoState.bgColor = btn.dataset.bg;
+    bgCustomColor.value = btn.dataset.bg;
+    updatePhotoOutput();
+  });
+});
+
+bgCustomColor.addEventListener('input', () => {
+  document.querySelectorAll('.bg-swatch-btn').forEach((b) => b.classList.remove('active'));
+  photoState.bgColor = bgCustomColor.value;
   updatePhotoOutput();
 });
 
@@ -1504,6 +1752,7 @@ async function updatePhotoOutput() {
     panX: parseFloat(photoPanX.value),
     panY: parseFloat(photoPanY.value),
     rotation: photoState.rotation,
+    bgColor: photoState.useCutout ? photoState.bgColor : '#ffffff',
     addStamp: photoStampToggle.checked,
     stampName: stampName.value,
     stampDate: stampDate.value,
@@ -1831,6 +2080,6 @@ function makeSampleSignatureImage() {
   });
 }
 
-</script>
+  </script>
 </body>
 </html>
